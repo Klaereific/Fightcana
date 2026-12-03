@@ -7,18 +7,18 @@ using UnityEngine.InputSystem;
 public class PlayerStateMachine : StateManager<PlayerStateMachine.EPlayerState>
 {
     public enum EPlayerState{
-        Idle,
-        Walk,
-        Duck,
-        Jump,
-        Attacking,
-        Blocking,
-        Hit,
-        Knocked,
-        Dashing,
-        BackDashing,
-        AirDashing,
-        AirBackDashing
+        Idle,           // 0
+        Walk,           // 1
+        Duck,           // 2 real 3 
+        Jump,           // 3 real 2
+        Attacking,      // 4
+        Blocking,       // 5 real 4? and form to 1 or 0 deppening on Bit_DOWN
+        Hit,            // 6
+        Knocked,        // 7 real has none set 
+        Dashing,        // 8
+        BackDashing,    // 9
+        AirDashing,     // 10
+        AirBackDashing  // 11
     }
 
     public enum Buttons
@@ -294,7 +294,7 @@ public class PlayerStateMachine : StateManager<PlayerStateMachine.EPlayerState>
 
         if (currentState.StateKey == EPlayerState.Idle || currentState.StateKey == EPlayerState.Walk)
         {
-            if (_context._buffer.CheckDash(flipped))
+            if (_context._buffer.CheckDash(flipped))EPlayerState.Attacking
             {
                 TransitionToState(EPlayerState.Dashing); 
                 return; 

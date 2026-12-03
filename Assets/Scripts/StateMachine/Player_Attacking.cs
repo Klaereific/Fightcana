@@ -95,7 +95,8 @@ public class Player_Attacking : PlayerState
     public override void ExitState()
     {
         Context.StartInputBuffer();
-        Debug.Log("Exiting Attack State. Restarting Buffer.");
+        Debug.Log($"Exiting Attack State.frame count = {frame_count}, expected total duration = {activeAttack._total_duration}");
+        // Debug.Log("Exiting Attack State. Restarting Buffer.");
         //nextStateKey = PlayerStateMachine.EPlayerState.Attacking;
     }
     public override void UpdateState()

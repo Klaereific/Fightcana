@@ -294,7 +294,7 @@ public class PlayerStateMachine : StateManager<PlayerStateMachine.EPlayerState>
 
         if (currentState.StateKey == EPlayerState.Idle || currentState.StateKey == EPlayerState.Walk)
         {
-            if (_context._buffer.CheckDash(flipped))EPlayerState.Attacking
+            if (_context._buffer.CheckDash(flipped))
             {
                 TransitionToState(EPlayerState.Dashing); 
                 return; 
